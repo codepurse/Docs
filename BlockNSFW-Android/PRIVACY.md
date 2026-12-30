@@ -1,6 +1,6 @@
 # BlockNSFW — Privacy Policy
 
-**Last updated: December 15, 2026**
+**Last updated: December 30, 2026**
 
 ## The short version
 
@@ -25,6 +25,7 @@ This information is kept only in the app's private storage. It is never sent to 
 
 - Your blocklist, allow list, and the built-in filter.
 - Your streak, check-ins, and the counters shown on the Activity screen — including a day-by-day history (counts only, up to about two years) used for Pro's monthly summary and year in review, and the hour of day blocks happen (kept about four months, never what was blocked) used for Pro's Hard times.
+- How many things were stopped in each hour of your last 30 nights, from 10 PM to 6 AM, and which night you last looked at, for Last night. Counts only — never what was blocked. Kept until you clear your activity, and never included in a backup, a share card or an export.
 - Your optional answers to "What do you actually need?" in Need a moment (kept about four months), your optional 1 to 10 urge ratings there with what you picked in the moment and that answer (kept about a year), and a photo you choose for the block screen. The photo is copied into the app's private storage; it is never uploaded, shared, or backed up. A summary image or stats export is only created when you tap to share or save it, and only goes where you send it.
 - When protection was off and why (for example, turned off in the app, or the phone restarted), kept about four months, for the Activity screen. Times and causes only — never what was blocked.
 - Fresh start reflections, if you write any (Pro): what was going on, what would have helped, and any note you add — kept about a year. They are never included in a backup, a share card or an export.
@@ -38,12 +39,16 @@ This information is kept only in the app's private storage. It is never sent to 
 - If you set up One person, one tap: the name and number of the person you choose and the message you write for them. Kept only on this phone, never in a backup or export. Choosing from your contacts uses Android's own picker, which hands the app only that one person's name and number; the app never reads your contacts. Nothing is sent unless you press send yourself in your messaging app or WhatsApp.
 - If you use What you got back: your rough guess of how much time a week it used to take, and the short "Today I…" lines you write. Kept only on this phone, never in a backup or export; Clear activity removes the lines.
 - If you turn on Evening wind-down: whether it's on, the reminder and morning times you set, and the last night a reminder was sent. Its time comes from the hours of hard moments the app already keeps for Hard times, worked out on this phone. Kept only on this phone, never in a backup or export.
+- If you use Pause before opening: which apps wait, and two counts a day, how often one was opened after the breath and how often it was left closed (kept about two months, never which app). Kept only on this phone, never in a backup or export; Clear activity removes the counts.
+- If you use Storm Mode: when the one running ends, whether it closes your browsers, which other apps it closes, the length you last chose, and how many have run to their end. Kept only on this phone, never in a backup or export.
+- If you turn on Picture check (Beta): whether it's on, which apps you chose, and counts of how it's doing, such as how many pictures it covered and how often you said it was right, wrong or missed one. Never a picture, and never which app a count came from. Kept only on this phone, never in a backup; Clear activity removes the counts. They only reach us if you tap to send them and press send in your own email app.
 - Your PIN and recovery code, stored in encrypted form — we cannot see or recover them.
 - If you set up The Pack: each partner's name, and the key their authenticator app
   shares with this phone. Checking their codes needs the key itself, so it is kept as
   is, only here, never in a backup or export. Codes are checked on your phone; nothing
   about the Pack is sent anywhere.
 - Your preferences, schedules, and your private "why" note.
+- How many times the app ran into an error it could carry on from, and the kind and place in its own code of the last one. Never what was on the screen or which site it was. The app doesn't send it: when you tap Contact us or Email the developer, your own email app opens with it filled in, next to the app version, your phone's model and Android version, which parts of protection are on, and your turn-off delay. You see all of it, can delete it, and it only reaches us if you press send.
 
 It is removed when you clear the app's data in Android settings or uninstall the app.
 
@@ -55,6 +60,12 @@ When the filter updates — automatically or when you tap **Update now** — the
 downloads the latest lists from public sources (GitHub and the jsDelivr CDN). As
 with any download, this makes your device's IP address visible to those servers.
 No personal information is sent; the app only receives a list of domains.
+
+### The Picture check download (optional)
+
+If you turn on Picture check (Beta), Google Play downloads the part of the app that
+looks at pictures, the same way it downloads an app update. After that it works on
+your phone alone: no picture or screenshot is ever sent.
 
 ### DNS lookups (the filter itself)
 
@@ -82,12 +93,14 @@ otherwise slip past the VPN. If you switch the VPN filter off, this is what keep
 browsers filtered.
 
 When a page or search is blocked, the app also loads google.com in that same tab, so
-the blocked page isn't left open behind the block screen. And with the VPN filter off
-and SafeSearch on, a search on Google, Bing, DuckDuckGo or Brave Search that's missing
-the engine's own safe setting is reloaded in the same tab with it added (Brave Search
-even with the VPN filter on, since the VPN can't force it). Both happen on your
-device, by the same address-bar reading; nothing about them is stored or sent to us.
-While protection is off, none of this runs.
+the blocked page isn't left open behind the block screen. And with SafeSearch on, a
+search on Google, Bing, DuckDuckGo or Brave Search that's missing the engine's own safe
+setting is reloaded in the same tab with it added. That's for when the VPN filter is off,
+and for a browser it doesn't reach because the browser uses a proxy of its own. To tell
+which browsers those are, the app remembers for 15 minutes, in memory only, which apps
+looked up a search engine through the VPN filter: the app and the engine, never the
+search. All of this happens on your device, by the same address-bar reading; nothing
+about it is stored or sent to us. While protection is off, none of this runs.
 
 **This includes your search terms.** A search URL like `google.com/search?q=…`
 carries the entire request in the part after the domain, so reading only the domain
@@ -136,25 +149,28 @@ Nothing else is sent: no stats, no settings, nothing about what was blocked.
 - **VPN** — to filter DNS on your device. It is a local filter, not a tunnel to us.
   You can switch it off and keep only the browser filter.
 - **Accessibility** (optional while the VPN filter is on; it's what filters
-  browsers when the VPN filter is off) — powers app blocking and focus sessions, the VPN guard (while
+  browsers when the VPN filter is off) — powers app blocking, Pause before opening, focus sessions and Storm Mode, the VPN guard (while
   the VPN filter is on, it closes Android's Disconnect and Forget dialogs for
   BlockNSFW's VPN), the removal guard (the uninstall and device-admin screens, the
   service's own Accessibility page and its turn-off dialog, and BlockNSFW's App info page — only ever
   screens about BlockNSFW), and reading the
   address bar of supported browsers, including any search
   terms in it, so pages and searches can be filtered on your device. If you turn
-  on Block risky settings, it also sends you back from Developer options, Date &
+  on Block risky settings, or while Storm Mode runs, it also sends you back from Developer options, Date &
   time, Users, Reset all settings, Private space, the Quick Settings user switcher,
   and pages that
   would clone, hide or force-stop BlockNSFW; closes BlockNSFW's home-screen menu if
   it offers to clone the app; and turns BlockNSFW's own autostart or background
-  switch back on if it's turned off. It processes
+  switch back on if it's turned off. If you turn on Picture check (Beta), it also takes
+  screenshots of the apps you chose for it while they're open, looks for adult pictures
+  in them on your phone, and covers the screen and goes back when it finds one. Each
+  screenshot is deleted as soon as it's checked, and is never saved or sent. It processes
   this on-device and does not store, collect, or transmit the addresses, your
   search terms, or any other screen content.
 - **Device admin** (optional uninstall protection) — adds a deliberate step before
   the app can be removed.
 - **Display over other apps** (optional) — to show the calm block screen over a
-  blocked app.
+  blocked app, and the breath before an app you chose to pause.
 - **Notifications** — for the optional daily check-in, block notices, and milestones.
   You choose which. A block notice does **not** name the site unless you turn that
   on, and none of the app's notifications appear on your lock screen.
@@ -170,6 +186,12 @@ Nothing else is sent: no stats, no settings, nothing about what was blocked.
 BlockNSFW is a content-filtering tool intended for the owner of the device, or a
 parent or guardian setting it up. It is not directed at children and does not
 knowingly collect personal information from anyone.
+
+A parent or guardian can set it up on their child's phone and keep the PIN. That PIN
+is stored in encrypted form, and what the child calls them as text, both on that
+phone only. While it is set up this way, the app does not keep counts, times or names
+of what was blocked, and nothing about what is opened, searched or blocked is sent to
+the parent, to us or to anyone else. The app says so on the child's own page.
 
 ## Keeping and deleting your data
 
